@@ -9,56 +9,57 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#030303;--panel:#0b090b;--pink:#f2a5bd;--pink2:#ffd0dc;--muted:#a8949d;--line:#30242b;--white:#f8edf2}
+:root{color-scheme:dark;--bg:#030303;--surface:#0b090b;--pink:#efa5ba;--pink-soft:#d9a8b7;--muted:#a99aa1;--line:#30252b;--white:#f7edf1}
 *{box-sizing:border-box}
-html{min-height:100%;background:var(--bg)}
-body{margin:0;min-height:100svh;background:#030303;color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+html,body{margin:0;min-height:100%;background:var(--bg)}
+body{color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
 main{width:min(100% - 38px,760px);min-height:100svh;margin:auto;padding:23px 0 25px;display:flex;flex-direction:column}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a78e98;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .brand{display:flex;align-items:center;gap:8px}.brand-heart{color:var(--pink);font-size:18px}
 .header-note{font:19px 'Caveat',cursive;letter-spacing:0;text-transform:none;color:#d9a5b6}
-.hero{text-align:center;padding:clamp(30px,6vh,58px) 0 16px}
-.kicker{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#bd8b9c}
-h1{font:500 clamp(58px,9vw,82px)/.9 'Cormorant Garamond',Georgia,serif;letter-spacing:-.045em;margin:13px 0 0;color:#f8edf2}
-h1 em{font-weight:500;color:var(--pink)}
-.kitty-stage{height:130px;display:flex;align-items:center;justify-content:center;margin:7px auto 16px;position:relative}
-.kitty-sprite{width:112px;height:122px;image-rendering:pixelated;shape-rendering:crispEdges;display:block}
-.pixel-heart{position:absolute;color:#e9a1b8;font:13px 'DM Sans',sans-serif;opacity:.85}
-.pixel-heart.one{left:calc(50% - 76px);top:32px}.pixel-heart.two{left:calc(50% + 66px);top:58px;font-size:11px}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;width:100%;margin:0 auto}
-.card{min-height:190px;display:flex;flex-direction:column;justify-content:space-between;padding:18px 19px 14px;text-decoration:none;color:inherit;background:#090809;border:1px solid #30252c;border-radius:22px;transition:border-color .2s,transform .2s,background .2s}
-.card:hover{border-color:#9b687c;background:#0d090c;transform:translateY(-2px)}
+.hero{text-align:center;padding:clamp(27px,5vh,48px) 0 15px}
+.kicker{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#bd8b9c}
+h1{font:500 clamp(54px,9vw,78px)/.87 'Cormorant Garamond',Georgia,serif;letter-spacing:-.045em;margin:16px 0 0;color:#f8edf2}
+h1 em{display:block;font-weight:500;color:var(--pink);font-style:italic;margin-top:5px}
+.kitty-stage{height:91px;display:flex;align-items:center;justify-content:center;margin:14px auto 23px;position:relative}
+.kitty-sprite{width:66px;height:72px;display:block;image-rendering:pixelated;shape-rendering:crispEdges}
+.pixel-heart{position:absolute;color:#d99caf;font:12px 'DM Sans',sans-serif}
+.pixel-heart.one{left:calc(50% - 56px);top:22px}.pixel-heart.two{left:calc(50% + 45px);top:45px;font-size:10px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;width:100%;margin:0 auto}
+.card{min-height:206px;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:20px 21px 17px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid #33262d;border-radius:20px;transition:border-color .2s,transform .2s,background .2s}
+.card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:linear-gradient(90deg,transparent,#d99caf55,transparent)}
+.card:hover{border-color:#936477;background:#0e0a0d;transform:translateY(-2px)}
 .card:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
-.card-inner,.card-bottom{position:relative;z-index:1}
+.card-main,.card-bottom{position:relative}
 .card-top{display:flex;justify-content:space-between;align-items:center}
-.pixel-icon{width:25px;height:25px;image-rendering:pixelated;shape-rendering:crispEdges;display:block}
-.index{font:13px 'Caveat',cursive;color:#a88b98}
-.card-label{margin-top:13px;color:#d49bad;font-size:8px;letter-spacing:.19em;text-transform:uppercase}
-.card h2{font:500 29px/1.02 'Cormorant Garamond',Georgia,serif;margin:6px 0 6px;color:#f7eaf0}
-.card p{margin:0;max-width:270px;color:#ad9ca4;font:15px/1.35 'Cormorant Garamond',Georgia,serif}
-.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:10px;border-top:1px solid #30242b;color:#dba8b9;font-size:8px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
-.arrow{font-size:16px;color:var(--pink);transition:transform .2s}.card:hover .arrow{transform:translate(2px,-2px)}
-footer{text-align:center;margin-top:auto;padding-top:27px;color:#8e7b85;font:18px 'Caveat',cursive}
+.pixel-icon{width:22px;height:22px;display:block;image-rendering:pixelated;shape-rendering:crispEdges}
+.index{font:14px 'Caveat',cursive;color:#a88b98}
+.card-label{margin-top:18px;color:#d49bad;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.card h2{font:500 31px/1 'Cormorant Garamond',Georgia,serif;margin:8px 0 8px;color:#f7eaf0}
+.card p{margin:0;max-width:270px;color:#b5a5ad;font:16px/1.35 'Cormorant Garamond',Georgia,serif}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:17px;padding-top:12px;border-top:1px solid #30242b;color:#dba8b9;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.arrow{font-size:17px;color:var(--pink);transition:transform .2s}.card:hover .arrow{transform:translate(2px,-2px)}
+footer{text-align:center;margin-top:auto;padding-top:25px;color:#8e7b85;font:18px 'Caveat',cursive}
 footer span{color:#e5a3b8}
 @media(max-width:600px){
- main{width:min(100% - 30px,420px);padding:19px 0 20px}
- header{font-size:8px;letter-spacing:.1em}
- .header-note{font-size:18px}
- .hero{padding:37px 0 10px}
- h1{font-size:clamp(59px,15vw,72px);margin-top:11px}
- .kitty-stage{height:118px;margin:3px auto 12px}
- .kitty-sprite{width:105px;height:114px}
- .choices{grid-template-columns:1fr;gap:10px}
- .card{min-height:150px;padding:14px 16px 12px;border-radius:19px}
- .pixel-icon{width:22px;height:22px}
- .card-label{margin-top:9px}
- .card h2{font-size:27px;margin:4px 0}
- .card p{font-size:14px;line-height:1.3}
- .card-bottom{margin-top:10px;padding-top:8px}
- footer{padding-top:22px}
+ main{width:min(100% - 32px,420px);padding:19px 0 20px}
+ header{font-size:8px;letter-spacing:.1em}.header-note{font-size:18px}
+ .hero{padding:37px 0 11px}
+ h1{font-size:clamp(59px,15vw,72px);margin-top:13px;line-height:.86}
+ h1 em{margin-top:6px}
+ .kitty-stage{height:78px;margin:12px auto 20px}
+ .kitty-sprite{width:58px;height:63px}
+ .choices{grid-template-columns:1fr;gap:11px}
+ .card{min-height:162px;padding:16px 18px 13px;border-radius:19px}
+ .pixel-icon{width:21px;height:21px}
+ .card-label{margin-top:12px;font-size:8px}
+ .card h2{font-size:29px;margin:5px 0 6px}
+ .card p{font-size:15px;line-height:1.3}
+ .card-bottom{margin-top:12px;padding-top:9px;font-size:8px}
+ footer{padding-top:20px}
 }
-@media(max-width:360px){main{width:calc(100% - 26px)}.hero{padding-top:29px}.kitty-stage{height:108px}.kitty-sprite{width:98px;height:107px}.card{min-height:145px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:360px){main{width:calc(100% - 28px)}.hero{padding-top:30px}.kitty-stage{height:70px}.card{min-height:155px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
@@ -69,37 +70,29 @@ footer span{color:#e5a3b8}
 </header>
 <section class="hero">
   <div class="kicker">a little something made with love</div>
-  <h1>hello, <em>pretty girl.</em></h1>
-  <div class="kitty-stage" aria-label="A cute, still pixel-art Hello Kitty">
+  <h1>hello,<em>pretty girl.</em></h1>
+  <div class="kitty-stage" aria-label="Small pixel-art Hello Kitty">
     <span class="pixel-heart one">♥</span><span class="pixel-heart two">♡</span>
     <svg class="kitty-sprite" viewBox="0 0 112 122" role="img" aria-labelledby="kittyTitle" xmlns="http://www.w3.org/2000/svg">
-      <title id="kittyTitle">Hello Kitty in a pink dress with a pink bow</title>
+      <title id="kittyTitle">Small pixel Hello Kitty with pink bow</title>
       <g shape-rendering="crispEdges">
-        <!-- ears and head silhouette -->
         <rect x="17" y="9" width="12" height="12" fill="#fff8f8"/><rect x="17" y="3" width="6" height="6" fill="#fff8f8"/>
         <rect x="23" y="9" width="12" height="12" fill="#fff8f8"/><rect x="29" y="15" width="54" height="6" fill="#fff8f8"/>
         <rect x="23" y="21" width="66" height="48" fill="#fff8f8"/><rect x="29" y="69" width="54" height="6" fill="#fff8f8"/>
         <rect x="83" y="9" width="12" height="12" fill="#fff8f8"/><rect x="89" y="3" width="6" height="6" fill="#fff8f8"/>
         <rect x="17" y="27" width="6" height="36" fill="#fff8f8"/><rect x="89" y="27" width="6" height="36" fill="#fff8f8"/>
-        <!-- little pink bow on upper right -->
         <rect x="77" y="3" width="6" height="6" fill="#f58eae"/><rect x="89" y="3" width="6" height="6" fill="#f58eae"/>
         <rect x="71" y="9" width="12" height="6" fill="#f58eae"/><rect x="83" y="9" width="12" height="6" fill="#ffb5ca"/>
         <rect x="95" y="9" width="6" height="6" fill="#f58eae"/><rect x="77" y="15" width="6" height="6" fill="#f58eae"/><rect x="89" y="15" width="6" height="6" fill="#f58eae"/>
-        <!-- eyes, nose, whiskers and blush -->
         <rect x="35" y="39" width="6" height="9" fill="#30262d"/><rect x="71" y="39" width="6" height="9" fill="#30262d"/>
         <rect x="53" y="48" width="6" height="6" fill="#f2c75b"/>
         <rect x="29" y="54" width="12" height="6" fill="#f4a2b9"/><rect x="71" y="54" width="12" height="6" fill="#f4a2b9"/>
         <rect x="23" y="48" width="6" height="6" fill="#f4a2b9"/><rect x="83" y="48" width="6" height="6" fill="#f4a2b9"/>
-        <!-- body and pink dress -->
-        <rect x="41" y="75" width="30" height="6" fill="#fff8f8"/>
-        <rect x="35" y="81" width="42" height="6" fill="#f4a4bd"/>
-        <rect x="29" y="87" width="54" height="18" fill="#f4a4bd"/>
-        <rect x="35" y="105" width="42" height="6" fill="#f4a4bd"/>
+        <rect x="41" y="75" width="30" height="6" fill="#fff8f8"/><rect x="35" y="81" width="42" height="6" fill="#f4a4bd"/>
+        <rect x="29" y="87" width="54" height="18" fill="#f4a4bd"/><rect x="35" y="105" width="42" height="6" fill="#f4a4bd"/>
         <rect x="47" y="81" width="18" height="6" fill="#ffdce6"/>
-        <!-- arms -->
         <rect x="17" y="81" width="12" height="6" fill="#fff8f8"/><rect x="11" y="75" width="6" height="6" fill="#fff8f8"/>
         <rect x="77" y="81" width="12" height="6" fill="#fff8f8"/><rect x="89" y="75" width="6" height="6" fill="#fff8f8"/>
-        <!-- legs and tiny pink shoes -->
         <rect x="41" y="111" width="12" height="6" fill="#fff8f8"/><rect x="59" y="111" width="12" height="6" fill="#fff8f8"/>
         <rect x="35" y="117" width="18" height="5" fill="#f58eae"/><rect x="59" y="117" width="18" height="5" fill="#f58eae"/>
       </g>
@@ -107,28 +100,28 @@ footer span{color:#e5a3b8}
   </div>
   <div class="choices">
     <a class="card" href="/sorry.html" aria-label="Open the sorry page">
-      <div class="card-inner">
+      <div class="card-main">
         <div class="card-top">
-          <svg class="pixel-icon" viewBox="0 0 24 24" aria-hidden="true"><g shape-rendering="crispEdges" fill="#f3a3bb"><rect x="3" y="5" width="6" height="6"/><rect x="9" y="2" width="6" height="9"/><rect x="15" y="5" width="6" height="6"/><rect x="6" y="11" width="12" height="6"/><rect x="9" y="17" width="6" height="3"/></g></svg>
+          <svg class="pixel-icon" viewBox="0 0 24 24" aria-hidden="true"><g shape-rendering="crispEdges" fill="#efa5ba"><rect x="3" y="5" width="6" height="6"/><rect x="9" y="2" width="6" height="9"/><rect x="15" y="5" width="6" height="6"/><rect x="6" y="11" width="12" height="6"/><rect x="9" y="17" width="6" height="3"/></g></svg>
           <span class="index">01 / a note</span>
         </div>
-        <div class="card-label">from my heart</div>
+        <div class="card-label">a few words from me</div>
         <h2>The Sorry Page</h2>
-        <p>A little letter for the things I wish I had said better.</p>
+        <p>Something I wanted you to read, from the heart.</p>
       </div>
-      <div class="card-bottom"><span>read my note</span><span class="arrow">↗</span></div>
+      <div class="card-bottom"><span>open your letter</span><span class="arrow">↗</span></div>
     </a>
     <a class="card" href="/flowers.html" aria-label="Open your bouquet">
-      <div class="card-inner">
+      <div class="card-main">
         <div class="card-top">
           <svg class="pixel-icon" viewBox="0 0 24 24" aria-hidden="true"><g shape-rendering="crispEdges"><rect x="9" y="2" width="6" height="6" fill="#f2a0b8"/><rect x="3" y="7" width="6" height="6" fill="#f2a0b8"/><rect x="15" y="7" width="6" height="6" fill="#f2a0b8"/><rect x="9" y="13" width="6" height="6" fill="#f2a0b8"/><rect x="9" y="8" width="6" height="5" fill="#ffcfdd"/><rect x="11" y="18" width="2" height="5" fill="#93a77b"/><rect x="6" y="19" width="6" height="3" fill="#93a77b"/><rect x="13" y="20" width="6" height="3" fill="#93a77b"/></g></svg>
-          <span class="index">02 / a surprise</span>
+          <span class="index">02 / just because</span>
         </div>
-        <div class="card-label">picked just for you</div>
+        <div class="card-label">a little surprise for you</div>
         <h2>A Bouquet for You</h2>
-        <p>Flowers that don't need watering. Just a little reminder that you're loved.</p>
+        <p>A bunch of flowers, made especially for you.</p>
       </div>
-      <div class="card-bottom"><span>open your flowers</span><span class="arrow">↗</span></div>
+      <div class="card-bottom"><span>see your flowers</span><span class="arrow">↗</span></div>
     </a>
   </div>
 </section>

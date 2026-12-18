@@ -3,113 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050405">
-<title>just for Annu ♡</title>
+<meta name="theme-color" content="#030303">
+<title>hello pretty girl ♡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#050405;--pink:#f0a9bd;--soft:#d8aeba;--muted:#a18e97;--line:#382630;--white:#f8edf2}
+:root{color-scheme:dark;--bg:#030303;--panel:#0b0a0c;--pink:#ff9fbd;--pink2:#ffc4d5;--muted:#aa9ca4;--line:#282228;--white:#fff4f7}
 *{box-sizing:border-box}
 html{min-height:100%;background:var(--bg)}
-body{margin:0;min-height:100svh;background:#050405;color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#f4cbd7 .55px,transparent .7px);background-size:21px 21px;mask-image:linear-gradient(to bottom,black,transparent 70%)}
-main{position:relative;z-index:1;width:min(100% - 38px,850px);min-height:100svh;margin:auto;padding:25px 0 30px;display:flex;flex-direction:column}
-header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a78e98;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-.brand{display:flex;align-items:center;gap:9px}.brand-heart{color:var(--pink);font-size:18px}
-.header-note{font-family:'Caveat',cursive;font-size:19px;letter-spacing:0;text-transform:none;color:#c99baa}
-.hero{text-align:center;padding:clamp(35px,7vh,65px) 0 20px}
-.kicker{font-size:9px;letter-spacing:.27em;text-transform:uppercase;color:#b88b9a}
-h1{font:500 clamp(57px,9vw,82px)/.88 'Cormorant Garamond',Georgia,serif;letter-spacing:-.045em;margin:16px 0 0;color:#f6eaf0}
-h1 em{font-weight:500;color:var(--pink)}
-.dance-wrap{height:142px;display:flex;justify-content:center;align-items:center;margin:2px auto 17px}
-.hello-kitty{width:118px;height:138px;overflow:visible;filter:drop-shadow(0 8px 18px #e78ba322);animation:bounce 1.15s ease-in-out infinite}
-.kitty-body{transform-origin:60px 91px;animation:sway .72s ease-in-out infinite alternate}
-.kitty-left-arm{transform-origin:35px 78px;animation:wave .55s ease-in-out infinite alternate}
-.kitty-right-arm{transform-origin:83px 78px;animation:wave .55s ease-in-out infinite alternate-reverse}
-.kitty-left-leg{transform-origin:46px 119px;animation:kick .58s ease-in-out infinite alternate}
-.kitty-right-leg{transform-origin:69px 119px;animation:kick .58s ease-in-out infinite alternate-reverse}
-@keyframes bounce{0%,100%{transform:translateY(2px) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-@keyframes wave{from{transform:rotate(-22deg)}to{transform:rotate(24deg)}}
-@keyframes kick{from{transform:rotate(-13deg)}to{transform:rotate(18deg)}}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;width:100%;margin:0 auto}
-.card{min-height:230px;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:23px 23px 19px;text-decoration:none;color:inherit;background:linear-gradient(145deg,#120d12,#0b080b 75%);border:1px solid #3b2934;border-radius:25px;overflow:hidden;box-shadow:0 12px 34px #0008,inset 0 1px #ffffff08;transition:border-color .25s,background .25s,transform .25s,box-shadow .25s}
-.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 100% 0,#8d52651c,transparent 48%);pointer-events:none}
-.card:hover{border-color:#a36b80;transform:translateY(-3px);box-shadow:0 17px 40px #0009,0 0 22px #d88ba20d}
+body{margin:0;min-height:100svh;background:#030303;color:var(--white);font-family:'Nunito',sans-serif;overflow-x:hidden}
+main{width:min(100% - 38px,760px);min-height:100svh;margin:auto;padding:23px 0 24px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;color:#9b8a93;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:8px}.brand-heart{color:var(--pink);font-size:17px}
+.header-note{font:19px 'Caveat',cursive;letter-spacing:0;text-transform:none;color:#d99aaf}
+.hero{text-align:center;padding:clamp(24px,5vh,48px) 0 12px}
+.kicker{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#c28da0;font-weight:800}
+h1{font:900 clamp(48px,9vw,76px)/.98 'Nunito',sans-serif;letter-spacing:-.065em;margin:12px 0 0;color:#fff2f6}
+h1 em{font-style:normal;color:var(--pink)}
+.kitty-stage{height:132px;display:flex;align-items:center;justify-content:center;margin:4px auto 16px;position:relative}
+.kitty-sprite{width:116px;height:126px;image-rendering:pixelated;shape-rendering:crispEdges;animation:kittyHop .9s steps(2,end) infinite}
+@keyframes kittyHop{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
+.pixel-heart{position:absolute;color:var(--pink);font:16px 'DM Mono',monospace;animation:heartPop 1.8s steps(2,end) infinite}
+.pixel-heart.one{left:calc(50% - 83px);top:26px}.pixel-heart.two{left:calc(50% + 66px);top:51px;animation-delay:.8s}
+@keyframes heartPop{0%,100%{opacity:.25;transform:translateY(3px) scale(.8)}50%{opacity:1;transform:translateY(-5px) scale(1.1)}}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;width:100%;margin:0 auto}
+.card{min-height:190px;display:flex;flex-direction:column;justify-content:space-between;padding:19px 19px 15px;text-decoration:none;color:inherit;background:#0a090b;border:1px solid #292229;border-radius:21px;transition:border-color .2s,transform .2s,background .2s}
+.card:hover{border-color:#a96e83;background:#0e0a0d;transform:translateY(-2px)}
 .card:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
-.card-inner,.card-bottom{position:relative;z-index:1}
 .card-top{display:flex;justify-content:space-between;align-items:center}
-.icon{font-size:26px;line-height:1}
-.index{font:14px 'Caveat',cursive;color:#a88695}
-.card-label{margin-top:24px;color:#d39bad;font-size:9px;letter-spacing:.19em;text-transform:uppercase}
-.card h2{font:500 34px/1.02 'Cormorant Garamond',Georgia,serif;margin:8px 0 9px;color:#f7eaf0}
-.card p{margin:0;max-width:275px;color:#b09da6;font:16px/1.4 'Cormorant Garamond',Georgia,serif}
-.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:21px;padding-top:13px;border-top:1px solid #382630;color:#e0b0c0;font-size:9px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
-.arrow{font-size:18px;color:var(--pink);transition:transform .2s}.card:hover .arrow{transform:translate(3px,-2px)}
+.icon{font-size:23px;line-height:1}
+.index{font:10px 'DM Mono',monospace;color:#947b88}
+.card-label{margin-top:15px;color:#d997ae;font-size:8px;letter-spacing:.17em;text-transform:uppercase;font-weight:800}
+.card h2{font-size:clamp(19px,3.2vw,25px);line-height:1.12;letter-spacing:-.04em;font-weight:900;margin:6px 0 6px;color:#fff0f5}
+.card p{margin:0;max-width:270px;color:#b7a8af;font-size:12px;line-height:1.5;font-weight:500}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:10px;border-top:1px solid #292229;color:#e9a8bd;font-size:8px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+.arrow{font-size:16px;color:var(--pink)}
+footer{text-align:center;margin-top:auto;padding-top:27px;color:#8e7b85;font:18px 'Caveat',cursive}
+footer span{color:#e5a3b8}
 @media(max-width:600px){
- main{width:min(100% - 34px,430px);padding:22px 0 25px}
- header{font-size:8px;letter-spacing:.11em}
- .header-note{font-size:17px}
- .hero{padding:47px 0 15px}
- .kicker{font-size:8px;letter-spacing:.22em}
- h1{font-size:clamp(60px,16vw,75px);margin-top:15px}
- .dance-wrap{height:133px;margin:0 auto 13px}
- .hello-kitty{width:112px;height:132px}
- .choices{grid-template-columns:1fr;gap:12px}
- .card{min-height:184px;padding:19px 19px 16px;border-radius:23px}
- .card-label{margin-top:16px}
- .card h2{font-size:32px}
- .card p{max-width:310px;font-size:16px}
- .card-bottom{margin-top:16px;padding-top:10px}
+ main{width:min(100% - 30px,420px);padding:19px 0 19px}
+ header{font-size:8px;letter-spacing:.1em}
+ .header-note{font-size:18px}
+ .hero{padding:37px 0 9px}
+ h1{font-size:clamp(48px,14vw,65px);margin-top:10px}
+ .kitty-stage{height:117px;margin:2px auto 13px}
+ .kitty-sprite{width:106px;height:116px}
+ .choices{grid-template-columns:1fr;gap:10px}
+ .card{min-height:153px;padding:15px 16px 12px;border-radius:19px}
+ .card-label{margin-top:10px}
+ .card h2{font-size:23px;margin:4px 0}
+ .card p{font-size:11.5px;line-height:1.35}
+ .card-bottom{margin-top:10px;padding-top:8px}
+ footer{padding-top:22px}
 }
 @media(max-width:360px){
- main{width:calc(100% - 28px)}
- .hero{padding-top:38px}
- .dance-wrap{height:120px}
- .hello-kitty{width:103px;height:120px}
- .card{min-height:176px}
+ main{width:calc(100% - 26px)}
+ .hero{padding-top:29px}
+ .kitty-stage{height:105px}
+ .kitty-sprite{width:96px;height:105px}
+ .card{min-height:145px}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <header>
   <div class="brand"><span class="brand-heart">♡</span><span>a tiny place on the internet</span></div>
-  <div class="header-note">made for you, Annu</div>
+  <div class="header-note">for Annu, always</div>
 </header>
 <section class="hero">
-  <div class="kicker">a little corner, just for you</div>
-  <h1>hello,<br><em>pretty girl.</em></h1>
-  <div class="dance-wrap" aria-label="A little dancing Hello Kitty">
-    <svg class="hello-kitty" viewBox="0 0 120 145" role="img" aria-labelledby="kittyTitle">
-      <title id="kittyTitle">Dancing Hello Kitty</title>
-      <g class="kitty-body">
-        <g class="kitty-left-leg"><path d="M47 111 Q43 124 38 130 Q34 135 43 136 L55 135 Q59 132 53 128 L56 114" fill="#fff" stroke="#e8dce1" stroke-width="1.5"/><path d="M35 133 Q42 129 53 133" fill="none" stroke="#f2a6bd" stroke-width="4" stroke-linecap="round"/></g>
-        <g class="kitty-right-leg"><path d="M68 112 Q72 125 78 130 Q82 135 73 136 L62 135 Q58 132 64 128 L60 114" fill="#fff" stroke="#e8dce1" stroke-width="1.5"/><path d="M63 133 Q72 129 81 133" fill="none" stroke="#f2a6bd" stroke-width="4" stroke-linecap="round"/></g>
-        <path d="M42 78 Q60 70 78 78 L82 115 Q60 123 38 115Z" fill="#f3a9bf" stroke="#e68ca9" stroke-width="1.5"/>
-        <path d="M48 86 Q60 91 73 86" fill="none" stroke="#ffdce6" stroke-width="2"/>
-        <circle cx="60" cy="99" r="3" fill="#ffe8ee"/>
-        <g class="kitty-left-arm"><path d="M40 82 Q29 85 25 98 Q23 103 28 104 Q33 104 36 94 L46 91" fill="#fff" stroke="#e8dce1" stroke-width="2" stroke-linecap="round"/><path d="M24 99 Q19 95 18 100 Q17 106 24 107" fill="#fff" stroke="#e8dce1" stroke-width="1.5"/></g>
-        <g class="kitty-right-arm"><path d="M78 82 Q90 83 95 95 Q98 100 93 103 Q88 105 85 94 L74 91" fill="#fff" stroke="#e8dce1" stroke-width="2" stroke-linecap="round"/><path d="M95 98 Q102 94 103 100 Q104 106 97 108" fill="#fff" stroke="#e8dce1" stroke-width="1.5"/></g>
-        <path d="M25 42 L27 17 Q28 10 35 15 L49 27 Q60 23 72 27 L85 15 Q92 10 93 18 L95 44 Q100 59 90 72 Q79 85 60 84 Q40 85 29 72 Q19 60 25 42Z" fill="#fff" stroke="#e9dfe3" stroke-width="2"/>
-        <ellipse cx="43" cy="54" rx="3.3" ry="4.4" fill="#29232a"/>
-        <ellipse cx="77" cy="54" rx="3.3" ry="4.4" fill="#29232a"/>
-        <ellipse cx="60" cy="62" rx="4.2" ry="3.2" fill="#f3c94f"/>
-        <ellipse cx="32" cy="65" rx="6.5" ry="3.4" fill="#f4a4b9" opacity=".9"/>
-        <ellipse cx="88" cy="65" rx="6.5" ry="3.4" fill="#f4a4b9" opacity=".9"/>
-        <path d="M43 58 L30 56 M43 62 L29 63 M77 58 L90 56 M77 62 L91 63" stroke="#66545c" stroke-width="1.4" stroke-linecap="round"/>
-        <g transform="translate(84 29) rotate(12)">
-          <path d="M0 5 Q-17 -11 -18 3 Q-18 15 -1 11 Q-17 20 -7 28 Q2 33 5 15 Q16 29 24 20 Q30 9 8 7 Q28 -1 18 -10 Q8 -16 0 5Z" fill="#f39ab7" stroke="#df7d9d" stroke-width="1.5"/>
-          <circle cx="2" cy="8" r="4" fill="#ffd5e1"/>
-        </g>
+  <div class="kicker">a little something made with love</div>
+  <h1>hello, <em>pretty girl.</em></h1>
+  <div class="kitty-stage" aria-label="Pixel-art dancing Hello Kitty">
+    <span class="pixel-heart one">♥</span><span class="pixel-heart two">♡</span>
+    <svg class="kitty-sprite" viewBox="0 0 96 104" role="img" aria-labelledby="kittyTitle" xmlns="http://www.w3.org/2000/svg">
+      <title id="kittyTitle">Cute pixel Hello Kitty with a pink bow</title>
+      <g shape-rendering="crispEdges">
+        <!-- ears and head -->
+        <rect x="16" y="8" width="8" height="8" fill="#fff7f8"/><rect x="16" y="0" width="8" height="8" fill="#fff7f8"/>
+        <rect x="24" y="8" width="8" height="8" fill="#fff7f8"/><rect x="32" y="8" width="8" height="8" fill="#fff7f8"/>
+        <rect x="40" y="8" width="8" height="8" fill="#fff7f8"/><rect x="48" y="8" width="8" height="8" fill="#fff7f8"/>
+        <rect x="56" y="8" width="8" height="8" fill="#fff7f8"/><rect x="64" y="8" width="8" height="8" fill="#fff7f8"/>
+        <rect x="72" y="8" width="8" height="8" fill="#fff7f8"/><rect x="80" y="8" width="8" height="8" fill="#fff7f8"/>
+        <rect x="8" y="16" width="80" height="48" fill="#fff7f8"/>
+        <rect x="16" y="64" width="64" height="8" fill="#fff7f8"/>
+        <!-- ears -->
+        <rect x="16" y="8" width="8" height="8" fill="#fff7f8"/><rect x="72" y="8" width="8" height="8" fill="#fff7f8"/>
+        <!-- face -->
+        <rect x="28" y="36" width="8" height="8" fill="#29212a"/><rect x="60" y="36" width="8" height="8" fill="#29212a"/>
+        <rect x="44" y="48" width="8" height="8" fill="#f5cb56"/>
+        <rect x="16" y="48" width="8" height="8" fill="#f6a5bb"/><rect x="24" y="56" width="8" height="8" fill="#f6a5bb"/>
+        <rect x="64" y="56" width="8" height="8" fill="#f6a5bb"/><rect x="72" y="48" width="8" height="8" fill="#f6a5bb"/>
+        <!-- pink bow -->
+        <rect x="64" y="0" width="8" height="8" fill="#ff8fb4"/><rect x="80" y="0" width="8" height="8" fill="#ff8fb4"/>
+        <rect x="56" y="8" width="8" height="8" fill="#ff8fb4"/><rect x="64" y="8" width="8" height="8" fill="#ffb2c9"/><rect x="72" y="8" width="8" height="8" fill="#ff8fb4"/><rect x="88" y="8" width="8" height="8" fill="#ff8fb4"/>
+        <rect x="64" y="16" width="8" height="8" fill="#ff8fb4"/><rect x="80" y="16" width="8" height="8" fill="#ff8fb4"/>
+        <!-- little pink dress -->
+        <rect x="32" y="72" width="32" height="8" fill="#f6a8c0"/>
+        <rect x="24" y="80" width="48" height="8" fill="#f6a8c0"/>
+        <rect x="32" y="88" width="32" height="8" fill="#f6a8c0"/>
+        <rect x="44" y="72" width="8" height="8" fill="#ffe3eb"/>
+        <!-- arms, legs, tiny shoes -->
+        <rect x="16" y="72" width="8" height="8" fill="#fff7f8"/><rect x="8" y="64" width="8" height="8" fill="#fff7f8"/>
+        <rect x="72" y="72" width="8" height="8" fill="#fff7f8"/><rect x="80" y="64" width="8" height="8" fill="#fff7f8"/>
+        <rect x="32" y="96" width="8" height="8" fill="#fff7f8"/><rect x="56" y="96" width="8" height="8" fill="#fff7f8"/>
+        <rect x="24" y="96" width="8" height="8" fill="#ff9fbd"/><rect x="64" y="96" width="8" height="8" fill="#ff9fbd"/>
       </g>
     </svg>
   </div>
   <div class="choices">
     <a class="card" href="/sorry.html" aria-label="Open the sorry page">
-      <div class="card-inner">
+      <div>
         <div class="card-top"><span class="icon">💌</span><span class="index">01 / a note</span></div>
         <div class="card-label">from my heart</div>
         <h2>The Sorry Page</h2>
@@ -118,7 +124,7 @@ h1 em{font-weight:500;color:var(--pink)}
       <div class="card-bottom"><span>read my note</span><span class="arrow">↗</span></div>
     </a>
     <a class="card" href="/flowers.html" aria-label="Open your bouquet">
-      <div class="card-inner">
+      <div>
         <div class="card-top"><span class="icon">🌷</span><span class="index">02 / a surprise</span></div>
         <div class="card-label">picked just for you</div>
         <h2>A Bouquet for You</h2>
@@ -128,6 +134,7 @@ h1 em{font-weight:500;color:var(--pink)}
     </a>
   </div>
 </section>
+<footer>made with a little extra love for <span>Annu ♡</span></footer>
 </main>
 </body>
 </html>

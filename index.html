@@ -20,7 +20,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
 radial-gradient(ellipse at 50% 48%,transparent 35%,rgba(0,0,0,.34) 100%),
 linear-gradient(180deg,rgba(4,5,13,.05),rgba(3,4,10,.2));}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 50%,rgba(12,8,17,.03),rgba(1,2,7,.24));}
-.starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.starfield{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block}
 .aurora{position:fixed;inset:-22% -28%;z-index:0;pointer-events:none;overflow:hidden;opacity:1;filter:blur(34px);mix-blend-mode:screen;transform:translateZ(0);background:
 radial-gradient(ellipse 35% 23% at 18% 37%,rgba(183,103,166,.09),transparent 78%),
 radial-gradient(ellipse 31% 20% at 78% 48%,rgba(132,164,139,.065),transparent 80%);
@@ -42,7 +42,7 @@ filter:blur(42px);animation:auroraVeil 76s ease-in-out infinite alternate}
 @keyframes auroraCurtain{0%{transform:translate3d(-4%,1%,0) skewX(-7deg) scale(1);opacity:.52}28%{transform:translate3d(-1%,-1%,0) skewX(-2deg) scale(1.035);opacity:.7}62%{transform:translate3d(3%,1%,0) skewX(5deg) scale(1.08);opacity:.88}100%{transform:translate3d(-2%,2%,0) skewX(-3deg) scale(1.025);opacity:.62}}
 @keyframes auroraVeil{0%{transform:translate3d(2%,1%,0) rotate(-2deg) scale(1.02);opacity:.34}38%{transform:translate3d(-1%,-1%,0) rotate(1deg) scale(1.06);opacity:.58}72%{transform:translate3d(-3%,1%,0) rotate(2deg) scale(1.1);opacity:.72}100%{transform:translate3d(2%,1%,0) rotate(-1deg) scale(1.04);opacity:.42}}
 
-main{position:relative;z-index:1;width:min(100% - 38px,760px);min-height:100svh;margin:auto;padding:23px 0 25px;display:flex;flex-direction:column}
+main{position:relative;z-index:3;width:min(100% - 38px,760px);min-height:100svh;margin:auto;padding:23px 0 25px;display:flex;flex-direction:column}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a78e98;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .brand{display:flex;align-items:center;gap:8px}.brand-heart{color:var(--pink);font-size:18px}
 .header-note{font:19px 'Caveat',cursive;letter-spacing:0;text-transform:none;color:#d9a5b6}

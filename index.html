@@ -1,52 +1,99 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8e9e4">
-<title>A little world for Annu ♡</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050405">
+<title>just for Annu ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#492b35;--muted:#947780;--rose:#c66f82;--cream:#fffaf6;--gold:#c49a5a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 12% 12%,#fff 0,transparent 34%),radial-gradient(ellipse at 88% 85%,#f2d5d5 0,transparent 32%),linear-gradient(135deg,#f9eeea,#f3e2df 55%,#f9f0e8);overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;pointer-events:none;border:1px solid #fff9;border-radius:50%;width:55vw;height:55vw;max-width:650px;max-height:650px;z-index:0}body:before{top:-35vw;left:-22vw}body:after{right:-30vw;bottom:-38vw}
-main{position:relative;z-index:1;max-width:1120px;margin:auto;padding:34px 22px 46px;min-height:100vh;display:flex;flex-direction:column}
-.top{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9d7d83}.brand{display:flex;align-items:center;gap:10px}.brand-mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff9;color:#b66c7c;box-shadow:0 4px 18px #8e5c5c18;font-size:17px}
-.hero{text-align:center;margin:auto;width:100%;padding:60px 0 42px}.eyebrow{font-size:11px;letter-spacing:.27em;text-transform:uppercase;color:#b07882;margin-bottom:22px}.hero h1{font:500 clamp(48px,8vw,88px)/1.02 'Playfair Display',Georgia,serif;letter-spacing:-.045em;margin:0;color:#593743}.hero h1 em{color:#bd7182;font-weight:500}.intro{font:16px/1.8 'DM Sans',sans-serif;color:#8f737b;max-width:490px;margin:23px auto 0}
-.ornament{display:flex;align-items:center;justify-content:center;gap:12px;color:#c18b91;margin:27px auto 34px;font-size:17px}.ornament:before,.ornament:after{content:"";height:1px;width:46px;background:linear-gradient(90deg,transparent,#d7aeb0)}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:790px;margin:0 auto;width:100%;text-align:left}
-.tile{position:relative;min-height:265px;border-radius:25px;padding:27px 27px 24px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 16px 50px #8d5b5b14;transition:transform .35s,box-shadow .35s;border:1px solid #fff9}
-.tile:hover{transform:translateY(-7px);box-shadow:0 25px 55px #8d5b5b25}.tile:focus-visible{outline:3px solid #a95f75;outline-offset:4px}
-.tile.sorry{background:linear-gradient(145deg,#fffaf7,#f7e5e5)}.tile.flowers{background:linear-gradient(145deg,#f7f4e9,#e8eadb)}
-.tile:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-70px;top:-85px;background:#fff7}.tile-content{position:relative;z-index:2}.tile-icon{font-size:33px;margin-bottom:22px;display:block;filter:drop-shadow(0 5px 9px #76505018)}.tile-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#b17a83}.tile h2{font:500 34px/1.08 'Playfair Display',Georgia,serif;margin:9px 0 10px;letter-spacing:-.025em}.tile p{font-size:13px;line-height:1.7;color:#967d80;max-width:270px;margin:0}.tile-bottom{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;margin-top:24px;font-size:12px;font-weight:700;letter-spacing:.04em}.arrow{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff9;font-size:18px;transition:transform .25s}.tile:hover .arrow{transform:translateX(4px)}
-.sorry .tile-icon{color:#bf7888}.flowers .tile-icon{color:#788d69}.flowers .tile-label{color:#82906f}.flowers .tile-bottom{color:#687c5b}.soon{font-size:9px;letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;border-radius:30px;background:#fff9;color:#7e8b6c}
-.footer{text-align:center;color:#aa8d91;font-size:11px;letter-spacing:.08em;padding-top:36px}.footer span{color:#bf7888}
-.sparkle{position:fixed;pointer-events:none;color:#fff9;font-size:18px;animation:float 10s linear infinite;z-index:0}@keyframes float{from{transform:translateY(105vh) rotate(0);opacity:0}15%{opacity:.8}to{transform:translateY(-15vh) rotate(180deg);opacity:0}}
-@media(max-width:620px){main{padding:24px 17px 30px}.hero{padding:58px 0 30px}.hero h1{font-size:clamp(48px,13vw,68px)}.choices{grid-template-columns:1fr;gap:13px}.tile{min-height:218px;padding:23px}.tile-icon{margin-bottom:15px}.tile h2{font-size:31px}.intro{font-size:14px}.footer{padding-top:27px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style></head>
+:root{color-scheme:dark;--bg:#050405;--pink:#f0a9bd;--soft:#d8aeba;--muted:#9c8991;--line:#30232a;--white:#f7edf1}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100svh;background:#050405;color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:radial-gradient(#f4cbd7 0.55px,transparent .7px);background-size:19px 19px;mask-image:linear-gradient(to bottom,black,transparent 72%)}
+main{position:relative;z-index:1;width:min(100% - 38px,850px);min-height:100svh;margin:auto;padding:28px 0 24px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a78e98;font-size:10px;letter-spacing:.17em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:9px}.brand-heart{color:var(--pink);font-size:18px}
+.header-note{font-family:'Caveat',cursive;font-size:19px;letter-spacing:0;text-transform:none;color:#c99baa}
+.hero{text-align:center;padding:clamp(64px,12vh,112px) 0 42px}
+.kicker{font-size:9px;letter-spacing:.29em;text-transform:uppercase;color:#b88b9a}
+h1{font:500 clamp(58px,10vw,91px)/.91 'Cormorant Garamond',Georgia,serif;letter-spacing:-.045em;margin:19px 0 0;color:#f6eaf0}
+h1 em{font-weight:500;color:var(--pink)}
+.intro{max-width:390px;margin:22px auto 0;color:#a9949d;font:16px/1.65 'Cormorant Garamond',Georgia,serif}
+.handwritten{font:23px 'Caveat',cursive;color:#d9a9b8;margin-top:19px}
+.divider{display:flex;align-items:center;justify-content:center;gap:13px;color:#d78fa7;margin:32px auto 27px;font-size:13px}
+.divider:before,.divider:after{content:"";width:48px;height:1px;background:var(--line)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%}
+.card{min-height:245px;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:23px 23px 19px;text-decoration:none;color:inherit;background:#0b090b;border:1px solid #2a2026;transition:border-color .25s,background .25s,transform .25s}
+.card:hover{border-color:#966477;background:#100b0f;transform:translateY(-3px)}
+.card:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start}
+.icon{font-size:25px;line-height:1}
+.index{font:14px 'Caveat',cursive;color:#806a75}
+.card-label{margin-top:28px;color:#bd899b;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.card h2{font:500 35px/1.02 'Cormorant Garamond',Georgia,serif;margin:8px 0 9px;color:#f2e4e9}
+.card p{margin:0;max-width:275px;color:#a18e96;font:15px/1.45 'Cormorant Garamond',Georgia,serif}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:23px;padding-top:13px;border-top:1px solid #2a2026;color:#d6a8b7;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.arrow{font-size:17px;color:var(--pink);transition:transform .2s}.card:hover .arrow{transform:translate(3px,-2px)}
+footer{text-align:center;margin-top:auto;padding-top:46px;color:#806e77;font:19px 'Caveat',cursive}
+footer span{color:#d69caf}
+@media(max-width:600px){
+ main{width:min(100% - 34px,430px);padding:23px 0 20px}
+ header{font-size:9px;letter-spacing:.12em}
+ .header-note{font-size:17px}
+ .hero{padding:68px 0 30px}
+ h1{font-size:clamp(60px,17vw,78px)}
+ .intro{max-width:310px;font-size:17px;margin-top:18px}
+ .handwritten{margin-top:14px}
+ .divider{margin:25px auto 21px}
+ .choices{grid-template-columns:1fr;gap:11px}
+ .card{min-height:190px;padding:19px 19px 16px}
+ .card-label{margin-top:17px}
+ .card h2{font-size:32px}
+ .card p{max-width:300px;font-size:15px}
+ .card-bottom{margin-top:17px;padding-top:10px}
+ footer{padding-top:34px;font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
 <body>
 <main>
-<header class="top"><div class="brand"><span class="brand-mark">♡</span><span>a little something</span></div><span>made with love · for Annu</span></header>
+<header>
+  <div class="brand"><span class="brand-heart">♡</span><span>a tiny place on the internet</span></div>
+  <div class="header-note">made for you, Annu</div>
+</header>
 <section class="hero">
-<div class="eyebrow">a tiny corner of the internet, just for you</div>
-<h1>Hey, <em>Annu.</em><br>Pick your little world.</h1>
-<p class="intro">I made a few things for you. Nothing fancy to figure out, just choose whichever one makes you smile. Take your time. ♡</p>
-<div class="ornament">✧　♡　✧</div>
-<div class="choices">
-<a class="tile sorry" href="/sorry.html" aria-label="Open the I'm sorry page">
-<div class="tile-content"><span class="tile-icon">💌</span><div class="tile-label">a little apology</div><h2>The Sorry Page</h2><p>For the pasta incident, my questionable jokes, and one very sorry idiot.</p></div>
-<div class="tile-bottom"><span>Open this one</span><span class="arrow">↗</span></div>
-</a>
-<a class="tile flowers" href="/flowers.html" aria-label="Open the flower surprise page">
-<div class="tile-content"><span class="tile-icon">🌷</span><div class="tile-label">a little surprise</div><h2>A Bouquet for You</h2><p>A bunch of flowers, made especially for you. A little surprise is growing here.</p></div>
-<div class="tile-bottom"><span>Coming soon</span><span class="soon">in the making</span></div>
-</a>
-</div>
+  <div class="kicker">not a big website. just a little something.</div>
+  <h1>hello,<br><em>pretty girl.</em></h1>
+  <p class="intro">I made this tiny corner just for you. There's no right order, no rush. Just two little things, and a lot of love tucked into them.</p>
+  <div class="handwritten">psst… choose one ♡</div>
+  <div class="divider">✿</div>
+  <div class="choices">
+    <a class="card" href="/sorry.html" aria-label="Open the sorry page">
+      <div>
+        <div class="card-top"><span class="icon">💌</span><span class="index">01 / a note</span></div>
+        <div class="card-label">from my heart</div>
+        <h2>The Sorry Page</h2>
+        <p>A little letter for the things I wish I had said better.</p>
+      </div>
+      <div class="card-bottom"><span>read my note</span><span class="arrow">↗</span></div>
+    </a>
+    <a class="card" href="/flowers.html" aria-label="Open your bouquet">
+      <div>
+        <div class="card-top"><span class="icon">🌷</span><span class="index">02 / a surprise</span></div>
+        <div class="card-label">picked just for you</div>
+        <h2>A Bouquet for You</h2>
+        <p>Flowers that don't need watering. Just a little reminder that you're loved.</p>
+      </div>
+      <div class="card-bottom"><span>open your flowers</span><span class="arrow">↗</span></div>
+    </a>
+  </div>
 </section>
-<footer class="footer">No matter which one you choose, <span>you are the favourite part. ♡</span></footer>
+<footer>made with a soft spot for <span>Annu ♡</span></footer>
 </main>
-<script>
-for(let i=0;i<9;i++){const s=document.createElement('span');s.className='sparkle';s.textContent=['✧','·','♡'][i%3];s.style.left=(8+Math.random()*84)+'%';s.style.animationDelay=(Math.random()*9)+'s';s.style.animationDuration=(9+Math.random()*7)+'s';document.body.appendChild(s)}
-</script>
-</body></html>
+</body>
+</html>

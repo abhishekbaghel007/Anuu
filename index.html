@@ -43,6 +43,11 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;co
 .brand{display:flex;align-items:center;gap:8px}.brand-heart{color:var(--pink);font-size:18px}
 .header-note{font:19px 'Caveat',cursive;letter-spacing:0;text-transform:none;color:#d9a5b6}
 .hero{text-align:center;padding:clamp(48px,10vh,92px) 0 15px;display:flex;flex-direction:column;justify-content:center;flex:1}
+@keyframes softArrival{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{animation:softArrival 1s cubic-bezier(.2,.7,.2,1) both}
+.kitty-stage{animation:softArrival .9s .65s cubic-bezier(.2,.7,.2,1) both}
+.choices .card:first-child{animation:softArrival .85s 1.05s cubic-bezier(.2,.7,.2,1) both}
+.choices .card:last-child{animation:softArrival .85s 1.28s cubic-bezier(.2,.7,.2,1) both}
 .kicker{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#bd8b9c}
 h1{font:500 clamp(59px,10vw,88px)/.88 'Cormorant Garamond',Georgia,serif;letter-spacing:-.05em;margin:16px 0 0;color:#fff8fb;text-shadow:0 0 24px rgba(245,179,205,.12);transform:translateY(-9px)}
 h1 em{display:block;font-weight:500;color:#f2b3c8;font-style:italic;margin-top:8px;text-shadow:0 0 18px rgba(235,145,180,.22)}
@@ -155,55 +160,77 @@ footer span{color:#e5a3b8}
  if(!canvas) return;
  const ctx=canvas.getContext('2d',{alpha:true});
  if(!ctx) return;
- let w=0,h=0,dpr=1,stars=[],raf=0,last=0;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let w=0,h=0,dpr=1,stars=[],shooters=[],raf=0,last=0,nextShower=0;
  const rand=(a,b)=>a+Math.random()*(b-a);
+ const pink='255,178,210';
  function resize(){
-   const vw=window.innerWidth,vh=window.innerHeight;
+   w=window.innerWidth;h=window.innerHeight;
    dpr=Math.min(window.devicePixelRatio||1,1.5);
-   w=vw;h=vh;
-   canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);
-   canvas.style.width=vw+'px';canvas.style.height=vh+'px';
+   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+   canvas.style.width=w+'px';canvas.style.height=h+'px';
    ctx.setTransform(dpr,0,0,dpr,0,0);
-   const count=Math.round(Math.min(330,Math.max(145,vw*vh/3900)));
+   const count=Math.round(Math.min(390,Math.max(170,w*h/3000)));
    stars=Array.from({length:count},()=>{
-     const roll=Math.random();
-     return {
-       x:rand(0,vw),y:rand(0,vh),
-       r:roll>.965?rand(1.05,1.55):roll>.76?rand(.65,1):rand(.35,.68),
-       base:rand(.16,.56),amp:roll>.965?rand(.34,.43):rand(.08,.25),
-       speed:rand(.18,.72),phase:rand(0,Math.PI*2),
-       hue:Math.random()>.94?'pink':Math.random()>.985?'green':'white',
-       sparkle:roll>.987
-     };
+     const r=Math.random();
+     return {x:rand(0,w),y:rand(0,h),
+       radius:r>.975?rand(1.05,1.55):r>.78?rand(.65,.95):rand(.28,.58),
+       min:rand(.12,.34),depth:rand(.08,.42),speed:rand(.25,1.15),
+       phase:rand(0,Math.PI*2),tone:r>.94?'pink':r>.985?'green':'white',
+       cross:r>.992,drift:rand(-.025,.025)};
    });
-   draw(reduced?0:performance.now()/1000);
+   draw(performance.now()/1000);
+ }
+ function shoot(now){
+   const fromRight=Math.random()>.5;
+   const startX=fromRight?rand(w*.58,w*.98):rand(w*.02,w*.42);
+   const startY=rand(h*.04,h*.45);
+   const angle=fromRight?rand(2.25,2.65):rand(.48,.88);
+   const speed=rand(430,680);
+   shooters.push({x:startX,y:startY,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+     born:now,life:rand(.8,1.25),length:rand(75,135),width:rand(1,1.7)});
  }
  function draw(t){
    ctx.clearRect(0,0,w,h);
    for(const s of stars){
-     const wave=reduced?0:((Math.sin(t*s.speed+s.phase)+1)/2);
-     const alpha=Math.min(.92,s.base+s.amp*wave);
-     let color=s.hue==='pink'?'248,190,211':s.hue==='green'?'205,226,199':'246,242,250';
-     ctx.beginPath();ctx.fillStyle='rgba('+color+','+alpha+')';
-     ctx.shadowBlur=s.r>1?8:3;
-     ctx.shadowColor='rgba('+color+','+(alpha*.55)+')';
-     ctx.arc(s.x,s.y,s.r*(s.sparkle?(.9+wave*.3):1),0,Math.PI*2);ctx.fill();
-     if(s.sparkle&&wave>.88){
-       ctx.strokeStyle='rgba('+color+','+(alpha*.35)+')';ctx.lineWidth=.55;
-       ctx.beginPath();ctx.moveTo(s.x-3,s.y);ctx.lineTo(s.x+3,s.y);ctx.moveTo(s.x,s.y-3);ctx.lineTo(s.x,s.y+3);ctx.stroke();
+     const pulse=reduced?.35:(Math.sin(t*s.speed+s.phase)+1)/2;
+     const alpha=Math.min(.86,s.min+s.depth*pulse);
+     const rgb=s.tone==='pink'?'255,190,213':s.tone==='green'?'206,224,197':'244,241,249';
+     ctx.beginPath();ctx.fillStyle='rgba('+rgb+','+alpha+')';
+     ctx.shadowBlur=s.radius>1?7:3;
+     ctx.shadowColor='rgba('+rgb+','+(alpha*.48)+')';
+     ctx.arc(s.x,s.y,s.radius*(s.cross?.92+pulse*.22:1),0,Math.PI*2);ctx.fill();
+     if(s.cross&&pulse>.84){
+       ctx.strokeStyle='rgba('+rgb+','+(alpha*.35)+')';ctx.lineWidth=.55;
+       ctx.beginPath();ctx.moveTo(s.x-3.5,s.y);ctx.lineTo(s.x+3.5,s.y);
+       ctx.moveTo(s.x,s.y-3.5);ctx.lineTo(s.x,s.y+3.5);ctx.stroke();
      }
+   }
+   if(!reduced){
+     shooters=shooters.filter(q=>(t-q.born)<q.life);
+     for(const q of shooters){
+       const age=t-q.born,fade=Math.sin(Math.PI*Math.min(1,age/q.life));
+       const x=q.x+q.vx*age,y=q.y+q.vy*age;
+       const mag=Math.hypot(q.vx,q.vy),tx=x-(q.vx/mag)*q.length,ty=y-(q.vy/mag)*q.length;
+       const grad=ctx.createLinearGradient(tx,ty,x,y);
+       grad.addColorStop(0,'rgba('+pink+',0)');
+       grad.addColorStop(.68,'rgba('+pink+','+(.2*fade)+')');
+       grad.addColorStop(1,'rgba(255,238,246,'+(.95*fade)+')');
+       ctx.beginPath();ctx.moveTo(tx,ty);ctx.lineTo(x,y);
+       ctx.strokeStyle=grad;ctx.lineWidth=q.width;ctx.lineCap='round';
+       ctx.shadowBlur=13;ctx.shadowColor='rgba('+pink+','+(.6*fade)+')';ctx.stroke();
+       ctx.beginPath();ctx.arc(x,y,1.35,0,Math.PI*2);
+       ctx.fillStyle='rgba(255,245,250,'+fade+')';ctx.fill();
+     }
+     if(t>nextShower){shoot(t);nextShower=t+rand(19,31);}
    }
    ctx.shadowBlur=0;
  }
- function frame(now){
-   if(now-last>40){draw(now/1000);last=now}
-   raf=requestAnimationFrame(frame);
- }
+ function frame(now){if(now-last>32){draw(now/1000);last=now}raf=requestAnimationFrame(frame)}
  resize();
- if(!reduced) raf=requestAnimationFrame(frame);
+ if(!reduced){nextShower=performance.now()/1000+rand(5,10);raf=requestAnimationFrame(frame)}
  window.addEventListener('resize',resize,{passive:true});
- document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(!reduced){last=0;raf=requestAnimationFrame(frame)}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!reduced){last=0;raf=requestAnimationFrame(frame)}});
 })();
 </script>
 </body>

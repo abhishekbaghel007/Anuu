@@ -12,37 +12,32 @@
 :root{color-scheme:dark;--bg:#030303;--surface:#0b090b;--pink:#efa5ba;--pink-soft:#d9a8b7;--muted:#a99aa1;--line:#30252b;--white:#f7edf1}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg)}
-body{color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;position:relative;background:#03040a}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:
-radial-gradient(circle,#fff8fc 1px,transparent 1.7px),
-radial-gradient(circle,#f6dce8 .8px,transparent 1.5px),
-radial-gradient(circle,#d9d9f1 .7px,transparent 1.4px);
-background-size:67px 71px,103px 109px,157px 163px;
-background-position:13px 19px,43px 57px,79px 31px;opacity:.48}
-body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:
-radial-gradient(circle,#fff 1.5px,transparent 2.6px),
-radial-gradient(circle,#f8d9e8 1.1px,transparent 2px),
-radial-gradient(circle,#e4f0e5 .9px,transparent 1.7px);
-background-size:191px 197px,263px 251px,337px 311px;
-background-position:31px 39px,91px 113px,177px 131px;
-opacity:.42;animation:starShimmer 5.2s ease-in-out infinite}
-.aurora{position:fixed;inset:-15% -25%;z-index:0;pointer-events:none;overflow:hidden;opacity:1;filter:blur(25px);mix-blend-mode:screen;transform:translateZ(0)}
-.aurora:before,.aurora:after{content:"";position:absolute;inset:-12%;display:block;will-change:transform,opacity}
+body{color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;position:relative;background:
+radial-gradient(ellipse at 18% 42%,rgba(119,57,105,.13),transparent 43%),
+radial-gradient(ellipse at 84% 58%,rgba(74,103,79,.09),transparent 45%),
+#03040a}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+radial-gradient(ellipse at 50% 48%,transparent 35%,rgba(0,0,0,.34) 100%),
+linear-gradient(180deg,rgba(4,5,13,.05),rgba(3,4,10,.2));}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 50%,rgba(12,8,17,.03),rgba(1,2,7,.24));}
+.starfield{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.aurora{position:fixed;inset:-22% -28%;z-index:0;pointer-events:none;overflow:hidden;opacity:1;filter:blur(34px);mix-blend-mode:screen;transform:translateZ(0)}
+.aurora:before,.aurora:after{content:"";position:absolute;inset:-18%;display:block;will-change:transform,opacity}
 .aurora:before{background:
-linear-gradient(108deg,transparent 8%,rgba(170,103,180,.025) 23%,rgba(202,125,174,.17) 31%,rgba(232,166,193,.24) 35%,rgba(177,121,174,.12) 40%,transparent 51%),
-linear-gradient(101deg,transparent 28%,rgba(197,139,184,.04) 40%,rgba(224,166,195,.16) 47%,rgba(180,145,181,.13) 52%,transparent 64%),
-linear-gradient(105deg,transparent 48%,rgba(142,174,151,.035) 57%,rgba(155,188,163,.12) 64%,rgba(187,195,170,.08) 69%,transparent 79%),
-radial-gradient(ellipse 48% 22% at 28% 44%,rgba(190,105,161,.14),transparent 76%),
-radial-gradient(ellipse 42% 19% at 72% 49%,rgba(139,170,147,.095),transparent 78%);
-filter:blur(22px);animation:auroraCurtain 25s ease-in-out infinite alternate}
+linear-gradient(112deg,transparent 12%,rgba(139,82,140,.025) 23%,rgba(196,112,158,.12) 29%,rgba(226,153,185,.18) 34%,rgba(177,112,158,.09) 39%,transparent 51%),
+linear-gradient(105deg,transparent 35%,rgba(178,116,163,.035) 43%,rgba(211,146,181,.13) 49%,rgba(183,137,169,.09) 55%,transparent 66%),
+linear-gradient(106deg,transparent 56%,rgba(116,151,125,.025) 63%,rgba(146,179,146,.09) 69%,rgba(170,186,153,.05) 74%,transparent 84%),
+radial-gradient(ellipse 45% 18% at 27% 46%,rgba(189,105,157,.12),transparent 78%),
+radial-gradient(ellipse 42% 16% at 73% 53%,rgba(128,162,133,.07),transparent 80%);
+filter:blur(27px);animation:auroraCurtain 34s ease-in-out infinite alternate}
 .aurora:after{background:
-linear-gradient(112deg,transparent 4%,rgba(201,133,181,.07) 19%,rgba(224,158,192,.19) 25%,rgba(188,137,183,.1) 30%,transparent 40%),
-linear-gradient(104deg,transparent 51%,rgba(145,178,151,.045) 60%,rgba(169,194,166,.12) 66%,rgba(195,187,167,.055) 71%,transparent 83%),
-radial-gradient(ellipse 38% 17% at 46% 61%,rgba(185,119,166,.12),transparent 80%);
-filter:blur(35px);animation:auroraVeil 32s ease-in-out infinite alternate}
+linear-gradient(109deg,transparent 4%,rgba(188,115,161,.035) 17%,rgba(218,145,179,.14) 24%,rgba(182,124,165,.07) 30%,transparent 42%),
+linear-gradient(103deg,transparent 53%,rgba(132,163,137,.025) 62%,rgba(155,183,150,.09) 68%,transparent 79%),
+radial-gradient(ellipse 36% 13% at 52% 66%,rgba(185,119,166,.08),transparent 80%);
+filter:blur(39px);animation:auroraVeil 47s ease-in-out infinite alternate}
 @keyframes auroraCurtain{0%{transform:translate3d(-5%,2%,0) skewX(-10deg) scale(1);opacity:.55}35%{transform:translate3d(1%,-2%,0) skewX(2deg) scale(1.08);opacity:.92}70%{transform:translate3d(4%,1%,0) skewX(8deg) scale(1.12);opacity:.72}100%{transform:translate3d(-2%,3%,0) skewX(-4deg) scale(1.04);opacity:.88}}
 @keyframes auroraVeil{0%{transform:translate3d(3%,2%,0) rotate(-3deg) scale(1.05);opacity:.38}45%{transform:translate3d(-3%,-2%,0) rotate(2deg) scale(1.13);opacity:.8}100%{transform:translate3d(2%,1%,0) rotate(-2deg) scale(1.08);opacity:.52}}
-@keyframes starShimmer{0%,100%{opacity:.2}35%{opacity:.42}62%{opacity:.25}78%{opacity:.5}}
+
 main{position:relative;z-index:1;width:min(100% - 38px,760px);min-height:100svh;margin:auto;padding:23px 0 25px;display:flex;flex-direction:column}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a78e98;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .brand{display:flex;align-items:center;gap:8px}.brand-heart{color:var(--pink);font-size:18px}
@@ -80,19 +75,20 @@ footer span{color:#e5a3b8}
  .kitty-stage{height:70px;margin:12px auto 25px}
  .kitty-sprite{width:58px;height:63px}
  .choices{grid-template-columns:1fr;gap:12px;max-width:360px}
- .card{min-height:128px;padding:14px 16px;border-radius:18px}
+ .card{min-height:112px;padding:11px 14px;border-radius:17px}
  .pixel-icon{width:16px;height:16px}
  .card-label{display:none}
- .card h2{font-size:27px;margin:3px 0 5px}
- .card p{font-size:15px;line-height:1.25}
+ .card h2{font-size:25px;margin:2px 0 4px}
+ .card p{font-size:14px;line-height:1.22}
  .card-bottom{display:none}
 
 }
-@media(max-width:360px){main{width:calc(100% - 28px)}.hero{padding-top:30px}.kitty-stage{height:70px}.card{min-height:124px}}
+@media(max-width:360px){main{width:calc(100% - 28px)}.hero{padding-top:30px}.kitty-stage{height:70px}.card{min-height:108px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.aurora:before,.aurora:after{animation:none!important}}
 </style>
 </head>
 <body>
+<canvas class="starfield" id="starfield" aria-hidden="true"></canvas>
 <div class="aurora" aria-hidden="true"></div>
 <main>
 <section class="hero">
@@ -152,5 +148,63 @@ footer span{color:#e5a3b8}
   </div>
 </section>
 </main>
+
+<script>
+(()=>{
+ const canvas=document.getElementById('starfield');
+ if(!canvas) return;
+ const ctx=canvas.getContext('2d',{alpha:true});
+ if(!ctx) return;
+ let w=0,h=0,dpr=1,stars=[],raf=0,last=0;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const rand=(a,b)=>a+Math.random()*(b-a);
+ function resize(){
+   const vw=window.innerWidth,vh=window.innerHeight;
+   dpr=Math.min(window.devicePixelRatio||1,1.5);
+   w=vw;h=vh;
+   canvas.width=Math.round(vw*dpr);canvas.height=Math.round(vh*dpr);
+   canvas.style.width=vw+'px';canvas.style.height=vh+'px';
+   ctx.setTransform(dpr,0,0,dpr,0,0);
+   const count=Math.round(Math.min(330,Math.max(145,vw*vh/3900)));
+   stars=Array.from({length:count},()=>{
+     const roll=Math.random();
+     return {
+       x:rand(0,vw),y:rand(0,vh),
+       r:roll>.965?rand(1.05,1.55):roll>.76?rand(.65,1):rand(.35,.68),
+       base:rand(.16,.56),amp:roll>.965?rand(.34,.43):rand(.08,.25),
+       speed:rand(.18,.72),phase:rand(0,Math.PI*2),
+       hue:Math.random()>.94?'pink':Math.random()>.985?'green':'white',
+       sparkle:roll>.987
+     };
+   });
+   draw(reduced?0:performance.now()/1000);
+ }
+ function draw(t){
+   ctx.clearRect(0,0,w,h);
+   for(const s of stars){
+     const wave=reduced?0:((Math.sin(t*s.speed+s.phase)+1)/2);
+     const alpha=Math.min(.92,s.base+s.amp*wave);
+     let color=s.hue==='pink'?'248,190,211':s.hue==='green'?'205,226,199':'246,242,250';
+     ctx.beginPath();ctx.fillStyle='rgba('+color+','+alpha+')';
+     ctx.shadowBlur=s.r>1?8:3;
+     ctx.shadowColor='rgba('+color+','+(alpha*.55)+')';
+     ctx.arc(s.x,s.y,s.r*(s.sparkle?(.9+wave*.3):1),0,Math.PI*2);ctx.fill();
+     if(s.sparkle&&wave>.88){
+       ctx.strokeStyle='rgba('+color+','+(alpha*.35)+')';ctx.lineWidth=.55;
+       ctx.beginPath();ctx.moveTo(s.x-3,s.y);ctx.lineTo(s.x+3,s.y);ctx.moveTo(s.x,s.y-3);ctx.lineTo(s.x,s.y+3);ctx.stroke();
+     }
+   }
+   ctx.shadowBlur=0;
+ }
+ function frame(now){
+   if(now-last>40){draw(now/1000);last=now}
+   raf=requestAnimationFrame(frame);
+ }
+ resize();
+ if(!reduced) raf=requestAnimationFrame(frame);
+ window.addEventListener('resize',resize,{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(!reduced){last=0;raf=requestAnimationFrame(frame)}});
+})();
+</script>
 </body>
 </html>

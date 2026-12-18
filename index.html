@@ -13,64 +13,59 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg)}
 body{color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden;position:relative}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,#b86d86 1px,transparent 1.6px),radial-gradient(circle,#e5a1b5 .8px,transparent 1.5px);background-size:79px 79px,127px 127px;background-position:13px 19px,51px 63px;opacity:.23;mask-image:radial-gradient(ellipse at center,black 0%,transparent 85%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle,#e6a0b7 1.15px,transparent 1.8px),radial-gradient(circle,#a95d78 .8px,transparent 1.5px),radial-gradient(circle,#f0b6c8 .65px,transparent 1.4px);background-size:53px 57px,79px 83px,119px 127px;background-position:7px 13px,31px 42px,57px 21px;opacity:.36;mask-image:radial-gradient(ellipse at center,black 0%,black 58%,transparent 100%)}
 main{position:relative;z-index:1;width:min(100% - 38px,760px);min-height:100svh;margin:auto;padding:23px 0 25px;display:flex;flex-direction:column}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#a78e98;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .brand{display:flex;align-items:center;gap:8px}.brand-heart{color:var(--pink);font-size:18px}
 .header-note{font:19px 'Caveat',cursive;letter-spacing:0;text-transform:none;color:#d9a5b6}
-.hero{text-align:center;padding:clamp(27px,5vh,48px) 0 15px}
+.hero{text-align:center;padding:clamp(45px,9vh,86px) 0 15px;display:flex;flex-direction:column;justify-content:center;flex:1}
 .kicker{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:#bd8b9c}
 h1{font:500 clamp(54px,9vw,78px)/.87 'Cormorant Garamond',Georgia,serif;letter-spacing:-.045em;margin:16px 0 0;color:#f8edf2}
 h1 em{display:block;font-weight:500;color:var(--pink);font-style:italic;margin-top:5px}
-.kitty-stage{height:91px;display:flex;align-items:center;justify-content:center;margin:14px auto 23px;position:relative}
+.kitty-stage{height:76px;display:flex;align-items:center;justify-content:center;margin:17px auto 27px;position:relative}
 .kitty-sprite{width:66px;height:72px;display:block;image-rendering:pixelated;shape-rendering:crispEdges}
 .pixel-heart{position:absolute;color:#d99caf;font:12px 'DM Sans',sans-serif}
 .pixel-heart.one{left:calc(50% - 56px);top:22px}.pixel-heart.two{left:calc(50% + 45px);top:45px;font-size:10px}
-.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;width:100%;max-width:680px;margin:0 auto}
-.card{min-height:184px;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px 13px;text-decoration:none;color:inherit;background:#090809;border:1px solid #33262d;border-radius:18px;transition:border-color .2s,transform .2s,background .2s}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;max-width:640px;margin:0 auto}
+.card{min-height:154px;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px 17px;text-decoration:none;color:inherit;background:rgba(10,8,10,.88);border:1px solid #382832;border-radius:20px;box-shadow:0 8px 30px rgba(0,0,0,.22);transition:border-color .2s,transform .2s,background .2s}
 .card:before{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:linear-gradient(90deg,transparent,#d99caf55,transparent)}
 .card:hover{border-color:#936477;background:#0e0a0d;transform:translateY(-2px)}
 .card:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
-.card-main,.card-bottom{position:relative}
-.card-top{display:flex;justify-content:space-between;align-items:center}
-.pixel-icon{width:22px;height:22px;display:block;image-rendering:pixelated;shape-rendering:crispEdges}
-.index{font:14px 'Caveat',cursive;color:#a88b98}
-.card-label{margin-top:12px;color:#d49bad;font-size:8px;letter-spacing:.16em;text-transform:uppercase}
-.card h2{font:italic 500 29px/1.02 'Cormorant Garamond',Georgia,serif;margin:6px 0;color:#f7eaf0}
-.card p{margin:0;max-width:270px;color:#b5a5ad;font:italic 15px/1.3 'Cormorant Garamond',Georgia,serif}
-.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:9px;border-top:1px solid #30242b;color:#dba8b9;font-size:8px;font-weight:600;letter-spacing:.11em;text-transform:uppercase}
-.arrow{font-size:17px;color:var(--pink);transition:transform .2s}.card:hover .arrow{transform:translate(2px,-2px)}
+.card-main{position:relative;width:100%}
+.card-top{display:flex;justify-content:center;align-items:center;margin-bottom:9px}
+.pixel-icon{width:17px;height:17px;display:block;image-rendering:pixelated;shape-rendering:crispEdges}
+.index{display:none}
+.card-label{display:none}
+.card h2{font:italic 500 30px/1.02 'Cormorant Garamond',Georgia,serif;margin:4px 0 7px;color:#f7eaf0}
+.card p{margin:0 auto;max-width:260px;color:#bbaab2;font:italic 16px/1.28 'Cormorant Garamond',Georgia,serif}
+.card-bottom{display:none}
+.arrow{display:none}
 footer{text-align:center;margin-top:auto;padding-top:25px;color:#8e7b85;font:18px 'Caveat',cursive}
 footer span{color:#e5a3b8}
 @media(max-width:600px){
  main{width:min(100% - 32px,420px);padding:19px 0 20px}
  header{font-size:8px;letter-spacing:.1em}.header-note{font-size:18px}
- .hero{padding:37px 0 11px}
+ .hero{padding:clamp(35px,8vh,70px) 0 20px}
  h1{font-size:clamp(59px,15vw,72px);margin-top:13px;line-height:.86}
  h1 em{margin-top:6px}
- .kitty-stage{height:78px;margin:12px auto 20px}
+ .kitty-stage{height:70px;margin:12px auto 25px}
  .kitty-sprite{width:58px;height:63px}
- .choices{grid-template-columns:1fr;gap:11px}
- .card{min-height:145px;padding:12px 15px 10px;border-radius:17px}
- .pixel-icon{width:21px;height:21px}
- .card-label{margin-top:8px;font-size:7px}
- .card h2{font-size:26px;margin:4px 0 5px}
- .card p{font-size:14px;line-height:1.25}
- .card-bottom{margin-top:9px;padding-top:7px;font-size:7px}
- footer{padding-top:20px}
+ .choices{grid-template-columns:1fr;gap:12px;max-width:360px}
+ .card{min-height:128px;padding:14px 16px;border-radius:18px}
+ .pixel-icon{width:16px;height:16px}
+ .card-label{display:none}
+ .card h2{font-size:27px;margin:3px 0 5px}
+ .card p{font-size:15px;line-height:1.25}
+ .card-bottom{display:none}
+
 }
-@media(max-width:360px){main{width:calc(100% - 28px)}.hero{padding-top:30px}.kitty-stage{height:70px}.card{min-height:139px}}
+@media(max-width:360px){main{width:calc(100% - 28px)}.hero{padding-top:30px}.kitty-stage{height:70px}.card{min-height:124px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
 <main>
-<header>
-  <div class="brand"><span class="brand-heart">♡</span><span>a tiny place on the internet</span></div>
-  <div class="header-note">for Annu, always</div>
-</header>
 <section class="hero">
-  <div class="kicker">a little something made with love</div>
   <h1>hello,<em>pretty girl.</em></h1>
   <div class="kitty-stage" aria-label="Small pixel-art Hello Kitty">
     <span class="pixel-heart one">♥</span><span class="pixel-heart two">♡</span>
@@ -126,7 +121,6 @@ footer span{color:#e5a3b8}
     </a>
   </div>
 </section>
-<footer>made with a little extra love for <span>Annu ♡</span></footer>
 </main>
 </body>
 </html>

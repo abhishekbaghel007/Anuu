@@ -2,79 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f1eee5">
-<title>A bouquet for Annu ♡</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>For Annu ♡</title>
 <style>
-:root{--ink:#465341;--sage:#718267;--rose:#bd7886;--muted:#8d907d}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#f1eee5;color:var(--ink);font-family:'DM Sans',sans-serif}
-body{overflow-x:hidden;background:radial-gradient(ellipse at 50% 22%,#fffdf7 0,transparent 42%),linear-gradient(145deg,#f5f0e7,#e8ebdf)}
-main{min-height:100svh;max-width:1160px;margin:auto;padding:25px 24px 34px;display:flex;flex-direction:column;position:relative}
-nav{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
-.brand{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#8c927e}
-.brand b{font-size:18px;color:#b77a85;margin-right:8px}
-.back{color:#7b876e;text-decoration:none;font-size:12px;border:1px solid #9ba68a66;padding:10px 15px;border-radius:30px;background:#ffffff75}
-.back:hover{background:#fff}
-.content{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:center;flex:1;padding:24px 0}
-.copy{position:relative;z-index:2;padding:20px 0 20px 3vw}
-.eyebrow{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#9b9b7e;margin-bottom:20px}
-h1{font:500 clamp(48px,6vw,76px)/.99 'Playfair Display',Georgia,serif;letter-spacing:-.045em;color:#4e6048;margin:0}
-h1 em{font-weight:500;color:#bd7886}
-.desc{font-size:14px;line-height:1.9;color:#858875;max-width:370px;margin:23px 0 0}
-.note{display:flex;align-items:center;gap:12px;margin-top:32px;color:#a28c7e;font:italic 16px 'Playfair Display',Georgia,serif}
-.note:before{content:"";width:34px;height:1px;background:#c6a7a0}
-.scene{width:min(100%,430px);aspect-ratio:9/16;max-height:min(76svh,760px);justify-self:center;position:relative;border-radius:30px;overflow:hidden;background:#eee9df;box-shadow:0 25px 75px #78826925,inset 0 0 0 1px #fff9}
-#bouquetVideo{display:block;width:100%;height:100%;object-fit:contain;background:#080808}
-.hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#ffffffc9;text-shadow:0 1px 5px #000;pointer-events:none}
-.footer{text-align:center;font-size:11px;letter-spacing:.08em;color:#a0a08d;padding:12px 0 0}
-.footer span{color:#bd7886}
-@media(max-width:760px){
- main{padding:17px 16px 24px}
- .content{grid-template-columns:1fr;gap:22px;padding:34px 0 12px}
- .copy{text-align:center;padding:0}
- .eyebrow{margin-bottom:13px}
- h1{font-size:clamp(46px,12vw,65px)}
- .desc{margin:15px auto 0;max-width:410px;font-size:13px;line-height:1.75}
- .note{justify-content:center;margin-top:14px;font-size:14px}
- .scene{width:min(100%,390px);height:auto;aspect-ratio:9/16;max-height:62svh;border-radius:23px}
- .hint{bottom:9px;font-size:8px}
- .footer{padding-top:8px}
-}
-@media(max-width:380px){
- main{padding-left:13px;padding-right:13px}
- .content{gap:18px;padding-top:27px}
- .scene{width:min(100%,340px);max-height:58svh}
-}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html,body{width:100%;height:100%;margin:0;padding:0;overflow:hidden;background:#000}
+body{position:fixed;inset:0}
+#bouquetVideo{position:absolute;inset:0;display:block;width:100%;height:100%;width:100vw;height:100dvh;object-fit:contain;object-position:center;background:#000;border:0;outline:0}
 </style>
 </head>
 <body>
-<main>
-<nav><div class="brand"><b>♡</b> a little world for Annu</div><a class="back" href="/">← Back</a></nav>
-<section class="content">
-<div class="copy">
-<div class="eyebrow">picked just for you · with love</div>
-<h1>A little<br><em>bouquet</em><br>for my girl.</h1>
-<p class="desc">Pink lilies, soft roses, a tiny blue butterfly and a whole lot of love. I couldn't hand you these through a screen, so I made them bloom here instead. 🌷</p>
-<div class="note">For you, Annu. Always. ♡</div>
-</div>
-<div class="scene">
-<video id="bouquetVideo" autoplay muted loop playsinline controls preload="auto">
-<source src="/lily_bouquet.mp4" type="video/mp4">
-Your browser does not support the video.
+<video id="bouquetVideo" autoplay muted loop playsinline webkit-playsinline preload="auto">
+  <source src="/lily_bouquet.mp4" type="video/mp4">
 </video>
-<div class="hint">your bouquet, made with love ♡</div>
-</div>
-</section>
-<footer class="footer">Every flower in this little garden is <span>for you. ♡</span></footer>
-</main>
 <script>
 const video=document.getElementById('bouquetVideo');
-video.play().catch(()=>{});
+video.muted=true;
+const start=()=>video.play().catch(()=>{});
+start();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)start();});
 </script>
 </body>
 </html>
